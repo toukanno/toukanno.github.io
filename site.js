@@ -1,6 +1,7 @@
 const items=[
 ['AI Usage Bar','Apps AI','ai-usage-bar','macOS · Electron','ClaudeとCodexの残り利用枠をMacのメニューバーで確認。','Check Claude and Codex quotas from the macOS menu bar.','https://toukanno.github.io/ai-usage-bar/','usage'],
 ['RainbowMD','Apps','rainbowmd-pages','Electron · Markdown','左で書いて、右で確認。入力と同時にプレビューが更新されるエディタ。','Write Markdown on the left and see the formatted page on the right.','https://landing-tau-woad.vercel.app/','rainbow'],
+['ダンジョン人狼','Games AI',null,'React · TypeScript','8人で地下5層を目指す。焚き火を囲んで議論し、灯りが尽きる前に裏切り者を見抜こう。','Lead a party of eight through five dungeon floors. Debate by the fire and expose the traitors before the light runs out.','https://dungeon-jinrou.vercel.app/','dungeon'],
 ['Maze Runner','Games','maze-runner','JavaScript · Canvas','毎回変わる迷路を矢印キーやスワイプで攻略。最短タイムを目指そう。','Race the clock in a new maze on every run. Use arrow keys or swipe.','https://toukanno.github.io/maze-runner/','maze'],
 ['Video Auto Editor','Apps AI','video-auto-editor-2','React · Electron · FFmpeg','台本作成、画像生成、読み上げ、動画の書き出しからYouTube投稿までを自動化。','Turn a topic into a script, imagery, narration and a finished video for YouTube.','','video'],
 ['AI UI Kit','Web AI','ai-ui-kit','TypeScript · React','複数のアプリで共通のモデル選択やAPIキー設定を使えるReactコンポーネント集。','Reusable React controls for selecting AI models and managing API keys.','','kit'],
@@ -21,10 +22,11 @@ function render(){
  $('lang').setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
  const matches=items.filter(p=>category==='All'||p[1].includes(category));
  $('grid').innerHTML=matches.slice(0,expanded?items.length:6).map(([name,type,repo,stack,ja,eng,url,pic])=>{
- const code='https://github.com/toukanno/'+repo;
+ if(en && pic==='dungeon') name='Dungeon Jinrou';
+ const code=repo && 'https://github.com/toukanno/'+repo;
  return `<article><a class="cover ${pic}" href="${url||code}" aria-label="${name}"><img src="art/${pic}.svg" alt="" width="400" height="224"></a>
  <div class="body"><small>${stack}</small><h3><a href="${url||code}">${name} ↗</a></h3>
- <p>${en?eng:ja}</p><div class="go">${url?`<a href="${url}">${type.includes('Games')?(en?'Play':'遊ぶ'):(en?'Website':'サイトを見る')} ↗</a>`:''}<a href="${code}"><svg><use href="#github"/></svg> GitHub</a></div></div></article>`;
+ <p>${en?eng:ja}</p><div class="go">${url?`<a href="${url}">${type.includes('Games')?(en?'Play':'遊ぶ'):(en?'Website':'サイトを見る')} ↗</a>`:''}${code?`<a href="${code}"><svg><use href="#github"/></svg> GitHub</a>`:''}</div></div></article>`;
  }).join('');
  if(matches.length>6){
  const more=document.createElement('button');
