@@ -2,6 +2,7 @@ const items=[
 ['AI Usage Bar','Apps AI','ai-usage-bar','macOS · Electron','ClaudeとCodexの残り利用枠をMacのメニューバーで確認。','Check Claude and Codex quotas from the macOS menu bar.','https://toukanno.github.io/ai-usage-bar/','usage'],
 ['RainbowMD','Apps','rainbowmd-pages','Electron · Markdown','左で書いて、右で確認。入力と同時にプレビューが更新されるエディタ。','Write Markdown on the left and see the formatted page on the right.','https://landing-tau-woad.vercel.app/','rainbow'],
 ['ダンジョン人狼','Games AI',null,'React · TypeScript','仲間と焚き火を囲み、誰を信じるか決めよう。灯りが尽きる前に裏切り者を見抜き、最深部へ。','Decide whom to trust around the campfire. Expose the traitors and reach the deepest floor before your torch goes out.','https://dungeon-jinrou.vercel.app/','dungeon'],
+['Rhythm Striker ★','Games','rhythm-game-001','TypeScript · Canvas · Web Audio','7レーンの落下型リズムゲーム。キーボードやタッチ操作で遊べます。','A seven-lane rhythm game with keyboard and touch controls.','https://rhythm-game-001.vercel.app/','rhythm'],
 ['Maze Runner','Games','maze-runner','JavaScript · Canvas','毎回変わる迷路を矢印キーやスワイプで攻略。最短タイムを目指そう。','Race the clock in a new maze on every run. Use arrow keys or swipe.','https://toukanno.github.io/maze-runner/','maze'],
 ['Video Auto Editor','Apps AI','video-auto-editor-2','React · Electron · FFmpeg','台本作成、画像生成、読み上げ、動画の書き出しからYouTube投稿までを自動化。','Turn a topic into a script, imagery, narration and a finished video for YouTube.','','video'],
 ['AI UI Kit','Web AI','ai-ui-kit','TypeScript · React','複数のアプリで共通のモデル選択やAPIキー設定を使えるReactコンポーネント集。','Reusable React controls for selecting AI models and managing API keys.','','kit'],
