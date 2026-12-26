@@ -1,4 +1,5 @@
 const items=[
+['MemoColor Clipboard','Apps','MemoColor','Windows · C# · WPF · SQLite','コピー履歴を最大300件保存し、定型文・高速検索・自動貼り付けでコピペ作業を効率化。Microsoft Storeで無料配信中。','Save up to 300 clipboard entries, find snippets quickly and paste automatically. Free on Microsoft Store.','https://apps.microsoft.com/detail/9P11QXJR3DQ9','memocolor','https://raw.githubusercontent.com/toukanno/MemoColor/main/MemoColor.App/Assets/Wide310x150Logo.png','Microsoft Store'],
 ['AI Usage Bar','Apps AI','ai-usage-bar','macOS · Electron','ClaudeとCodexの残り利用枠をMacのメニューバーで確認。','Check Claude and Codex quotas from the macOS menu bar.','https://toukanno.github.io/ai-usage-bar/','usage'],
 ['RainbowMD','Apps','rainbowmd-pages','Electron · Markdown','左で書いて、右で確認。入力と同時にプレビューが更新されるエディタ。','Write Markdown on the left and see the formatted page on the right.','https://landing-tau-woad.vercel.app/','rainbow'],
 ['ダンジョン人狼','Games AI',null,'React · TypeScript','仲間と焚き火を囲み、誰を信じるか決めよう。灯りが尽きる前に裏切り者を見抜き、最深部へ。','Decide whom to trust around the campfire. Expose the traitors and reach the deepest floor before your torch goes out.','https://dungeon-jinrou.vercel.app/','dungeon'],
@@ -22,12 +23,12 @@ function render(){
  labels.forEach(el=>el.textContent=el.dataset[en?'en':'ja']);
  $('lang').setAttribute('aria-label',en?'日本語に切り替え':'Switch to English');
  const matches=items.filter(p=>category==='All'||p[1].includes(category));
- $('grid').innerHTML=matches.slice(0,expanded?items.length:6).map(([name,type,repo,stack,ja,eng,url,pic])=>{
+ $('grid').innerHTML=matches.slice(0,expanded?items.length:6).map(([name,type,repo,stack,ja,eng,url,pic,coverUrl,storeName])=>{
  if(en && pic==='dungeon') name='Dungeon Jinrou';
  const code=repo && 'https://github.com/toukanno/'+repo;
- return `<article><a class="cover ${pic}" href="${url||code}" aria-label="${name}"><img src="art/${pic}.svg" alt="" width="400" height="224"></a>
+ return `<article><a class="cover ${pic}" href="${url||code}" aria-label="${name}"><img src="${coverUrl||`art/${pic}.svg`}" alt="" width="400" height="224"${coverUrl?' style="aspect-ratio:400/224;object-fit:contain;background:#101528"':''}></a>
  <div class="body"><small>${stack}</small><h3><a href="${url||code}">${name} ↗</a></h3>
- <p>${en?eng:ja}</p><div class="go">${url?`<a href="${url}">${type.includes('Games')?(en?'Play':'遊ぶ'):(en?'Website':'サイトを見る')} ↗</a>`:''}${code?`<a href="${code}"><svg><use href="#github"/></svg> GitHub</a>`:''}</div></div></article>`;
+ <p>${en?eng:ja}</p><div class="go">${url?`<a href="${url}">${storeName?(en?'Get on '+storeName+' (free)':storeName+'（無料）'):type.includes('Games')?(en?'Play':'遊ぶ'):(en?'Website':'サイトを見る')} ↗</a>`:''}${code?`<a href="${code}"><svg><use href="#github"/></svg> GitHub</a>`:''}</div></div></article>`;
  }).join('');
  if(matches.length>6){
  const more=document.createElement('button');
