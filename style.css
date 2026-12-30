@@ -68,3 +68,7 @@ header{background-position:76% center}
 @media(max-width:760px){
 header{background-size:auto,auto,auto 55%;background-image:linear-gradient(0deg,#090c1b,transparent 10%),linear-gradient(#070e35 45%,#070e35bf 51%,transparent 68%),url(art/sky.png)}
 }
+
+/* Main site shortcut */
+.intro .actions{flex-wrap:wrap}
+@media(max-width:760px){.links.open{flex-wrap:wrap;max-width:calc(100vw - 32px)}}
