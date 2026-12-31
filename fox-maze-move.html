@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>記録の引き継ぎ | キツネの迷路旅</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;font:16px/1.8 system-ui,"Hiragino Sans","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;color:#fff4d6;background:#17162f}
+h1{margin:0;font-size:26px;color:#ffbd65}p{margin:0;max-width:32em}a{color:#7ff;font-weight:700}
+</style>
+</head>
+<body>
+<h1>キツネの迷路旅の記録の引き継ぎ</h1>
+<p id="state">新しい<a href="https://maze.toukanno.com/">キツネの迷路旅</a>の「冒険手帳」で「前のアドレスの記録を引き継ぐ」を押すと、ここに残っている記録を移せます。</p>
+<script>
+// 受け取る側: toukanno/maze-runner の bring.js。記録を渡す先は maze.toukanno.com だけ。
+// ここにはほかの作品のデータもあるので、迷路の記録のキーだけを読む。消したり書き換えたりはしない。
+(() => {
+  if (!window.opener) return;
+  const ours = /^(?:mr-(?:score|medal)-\d{1,2}|(?:snow|mirror)-(?:rank|best)-\d{1,2}|rail-(?:stars|best)-\d{1,2}|(?:mr2-\d{1,5}|mr-dragon-\d)-\d{1,10}(?:-race)?|mr-(?:stage|coat|silver|ghost|muted))$/;
+  const state = document.querySelector("#state");
+  try {
+    const records = {};
+    for (const key of Object.keys(localStorage)) if (ours.test(key)) records[key] = localStorage.getItem(key);
+    window.opener.postMessage({ app: "fox-maze", version: 1, records }, "https://maze.toukanno.com");
+    state.textContent = "記録を新しいアドレスに渡しました。このタブは閉じて大丈夫です。ここの記録は消していません。";
+    setTimeout(() => window.close(), 800);
+  } catch {
+    state.textContent = "このブラウザの記録を読めませんでした。保存の設定を確かめてから、もう一度試してください。";
+  }
+})();
+</script>
+</body>
+</html>
